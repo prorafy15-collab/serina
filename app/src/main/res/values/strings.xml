@@ -1,0 +1,31 @@
+<resources>
+    <string name="app_name">Serina Restaurant</string>
+    <string name="brand_name">SERINA RESTAURANT</string>
+    <string name="brand_city">Kasur City • قصور</string>
+    <string name="brand_tagline">Royal Taste of Kasur • شاہی ذائقہ</string>
+    <string name="timing_morning">Morning (Nashta): 6:00 AM – 12:00 PM</string>
+    <string name="timing_evening">Evening &amp; Dinner: 2:00 PM – 2:00 AM</string>
+    <string name="restaurant_phone">0300-4821900</string>
+    <string name="restaurant_whatsapp">923004821900</string>
+    <string name="restaurant_address">Main Shahbaz Khan Road, Near Steel Bagh, Kasur City</string>
+    <string name="sign_in_google">Sign in with Google</string>
+    <string name="auth_subtitle">Order fresh Desi food, grab royal deals &amp; book grand event halls in Kasur.</string>
+    <string name="status_open">OPEN NOW</string>
+    <string name="status_closed">CLOSED</string>
+    <string name="nav_home">Home</string>
+    <string name="nav_menu">Menu</string>
+    <string name="nav_deals">Deals</string>
+    <string name="nav_events">Events</string>
+    <string name="nav_admin">Admin</string>
+    <string name="search_hint">Search Nihari, Karahi, BBQ… تلاش کریں</string>
+    <string name="quick_food_order">Food Order</string>
+    <string name="quick_todays_deals">Today\'s Deals</string>
+    <string name="quick_book_function">Book A Function</string>
+    <string name="quick_contact_us">Contact Us</string>
+    <string name="book_function_title">Book Your Function</string>
+    <string name="cart_title">Your Order Cart</string>
+    <string name="live_tracking_title">Live Rider Tracking</string>
+    <string name="admin_panel_title">Admin Control Panel</string>
+    <string name="empty_cart_title">Your cart is empty</string>
+    <string name="empty_cart_desc">Add sizzling Desi dishes, Nashta or Royal Deals to start your order.</string>
+</resources>

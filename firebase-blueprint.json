@@ -1,0 +1,192 @@
+{
+  "entities": {
+    "Admin": {
+      "title": "Admin",
+      "description": "Authorized restaurant administrator entry keyed by Firebase Auth UID.",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "description": "Admin Google email" },
+        "role": { "type": "string", "description": "Admin role label" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp" }
+      },
+      "required": ["email", "role", "createdAt"]
+    },
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private customer profile information including phone and delivery address.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID owner" },
+        "displayName": { "type": "string", "description": "Customer full name" },
+        "email": { "type": "string", "description": "Customer email" },
+        "phone": { "type": "string", "description": "Customer phone number" },
+        "address": { "type": "string", "description": "Default Kasur delivery address" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "FieldValue.serverTimestamp()" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "FieldValue.serverTimestamp()" }
+      },
+      "required": ["userId", "displayName", "createdAt", "updatedAt"]
+    },
+    "MenuItem": {
+      "title": "MenuItem",
+      "description": "Food menu dish offered by Serina Restaurant.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "urduName": { "type": "string" },
+        "category": { "type": "string", "enum": ["Nashta", "Desi", "BBQ", "Karahi", "Fast Food", "Chinese", "Drinks", "Chai"] },
+        "priceRs": { "type": "integer" },
+        "description": { "type": "string" },
+        "rating": { "type": "number" },
+        "ratingCount": { "type": "integer" },
+        "imageKey": { "type": "string" },
+        "available": { "type": "boolean" },
+        "featured": { "type": "boolean" },
+        "prepMins": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "urduName", "category", "priceRs", "description", "rating", "ratingCount", "imageKey", "available", "featured", "prepMins", "createdAt", "updatedAt"]
+    },
+    "Deal": {
+      "title": "Deal",
+      "description": "Special promotional combo deal or limited-time offer.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "urduTitle": { "type": "string" },
+        "category": { "type": "string", "enum": ["Daily Deals", "Family Deals", "Nashta Deals", "Weekend Offers"] },
+        "description": { "type": "string" },
+        "dealPriceRs": { "type": "integer" },
+        "oldPriceRs": { "type": "integer" },
+        "imageKey": { "type": "string" },
+        "badge": { "type": "string" },
+        "expiresAtMillis": { "type": "integer" },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "urduTitle", "category", "description", "dealPriceRs", "oldPriceRs", "imageKey", "badge", "expiresAtMillis", "active", "createdAt", "updatedAt"]
+    },
+    "Hall": {
+      "title": "Hall",
+      "description": "Event banquet hall or outdoor lawn venue available for booking.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "urduName": { "type": "string" },
+        "capacity": { "type": "integer" },
+        "priceRs": { "type": "integer" },
+        "description": { "type": "string" },
+        "features": { "type": "array" },
+        "imageKey": { "type": "string" },
+        "available": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "urduName", "capacity", "priceRs", "description", "features", "imageKey", "available", "createdAt", "updatedAt"]
+    },
+    "Rider": {
+      "title": "Rider",
+      "description": "Delivery rider roster managed exclusively by admins.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "phone": { "type": "string" },
+        "bikeNumber": { "type": "string" },
+        "rating": { "type": "number" },
+        "available": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "phone", "bikeNumber", "rating", "available", "createdAt", "updatedAt"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Customer food delivery order with live tracking status and assigned rider details.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "customerName": { "type": "string" },
+        "phone": { "type": "string" },
+        "address": { "type": "string" },
+        "paymentMethod": { "type": "string", "enum": ["Cash on Delivery", "JazzCash", "Easypaisa"] },
+        "paymentRef": { "type": "string" },
+        "itemsSummary": { "type": "string" },
+        "itemsList": { "type": "array" },
+        "subtotalRs": { "type": "integer" },
+        "deliveryFeeRs": { "type": "integer" },
+        "totalRs": { "type": "integer" },
+        "status": { "type": "string", "enum": ["ORDER_RECEIVED", "PREPARING", "RIDER_PICKED_UP", "ON_THE_WAY", "DELIVERED", "CANCELLED"] },
+        "etaMins": { "type": "integer" },
+        "riderId": { "type": "string" },
+        "riderName": { "type": "string" },
+        "riderPhone": { "type": "string" },
+        "riderBikeNumber": { "type": "string" },
+        "riderProgress": { "type": "number" },
+        "notes": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "customerName", "phone", "address", "paymentMethod", "itemsSummary", "itemsList", "subtotalRs", "deliveryFeeRs", "totalRs", "status", "etaMins", "riderProgress", "createdAt", "updatedAt"]
+    },
+    "Booking": {
+      "title": "Booking",
+      "description": "Customer event or function hall booking request.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "customerName": { "type": "string" },
+        "phone": { "type": "string" },
+        "eventType": { "type": "string", "enum": ["Birthday Party", "Nikkah", "Barat", "Walima", "Qawwali Night", "Office Party", "School Function", "Custom Event"] },
+        "eventDate": { "type": "string" },
+        "eventTime": { "type": "string" },
+        "guestCount": { "type": "integer" },
+        "hallId": { "type": "string" },
+        "hallName": { "type": "string" },
+        "hallPriceRs": { "type": "integer" },
+        "foodMenuSelection": { "type": "string" },
+        "decorationRequired": { "type": "boolean" },
+        "budgetRs": { "type": "integer" },
+        "notes": { "type": "string" },
+        "status": { "type": "string", "enum": ["PENDING", "CONFIRMED", "ADVANCE_PAID", "CANCELLED"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "customerName", "phone", "eventType", "eventDate", "eventTime", "guestCount", "hallId", "hallName", "hallPriceRs", "foodMenuSelection", "decorationRequired", "budgetRs", "status", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/admins/{adminId}": {
+      "schema": { "$ref": "#/entities/Admin" },
+      "description": "Admin role records keyed by UID."
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private customer profile documents."
+    },
+    "/menu_items/{itemId}": {
+      "schema": { "$ref": "#/entities/MenuItem" },
+      "description": "Restaurant food catalog."
+    },
+    "/deals/{dealId}": {
+      "schema": { "$ref": "#/entities/Deal" },
+      "description": "Active deals and seasonal offers."
+    },
+    "/halls/{hallId}": {
+      "schema": { "$ref": "#/entities/Hall" },
+      "description": "Event halls and outdoor lawn venues."
+    },
+    "/riders/{riderId}": {
+      "schema": { "$ref": "#/entities/Rider" },
+      "description": "Admin-managed delivery rider roster."
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/Order" },
+      "description": "Customer food delivery orders with rider assignment and live status."
+    },
+    "/bookings/{bookingId}": {
+      "schema": { "$ref": "#/entities/Booking" },
+      "description": "Customer function and event hall bookings."
+    }
+  }
+}

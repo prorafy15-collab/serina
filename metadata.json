@@ -1,0 +1,6 @@
+{
+  "name": "Serina Restaurant",
+  "description": "Luxury dining, food delivery, daily deals, live rider tracking, and event hall booking app for Serina Restaurant in Kasur City, Pakistan.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
